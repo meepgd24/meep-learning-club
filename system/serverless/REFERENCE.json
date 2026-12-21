@@ -1,0 +1,9 @@
+{
+  "kind": "platform-serverless-shared",
+  "mode": "pinned",
+  "specifier": "../system/serverless",
+  "target": "@siteserver-ng/fn-runner/shared",
+  "resolvedFrom": "/app/siteserver-ng/src/fn-runner/shared",
+  "linkedAt": "2026-12-21T04:01:19.387Z",
+  "note": "Reference to the platform's serverless shared lib for the editor — NOT a copy. What runs is the lib this space is pinned to (sss.json \"serverless\".version): a published pack carries its real files here, and the preview ships the pinned version. A newer lib reaches the space through Upgrade. See siteserver-ng/SERVERLESS-FUNCTIONS.md."
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "tables": [
+    {
+      "name": "meepmathclub_visits",
+      "columns": [
+        { "name": "id", "type": "integer primary key" },
+        { "name": "total", "type": "integer not null default 0" }
+      ]
+    }
+  ]
+}
