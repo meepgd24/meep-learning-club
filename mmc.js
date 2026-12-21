@@ -377,6 +377,8 @@
     var k = p.k === 'mix' ? P(['def', 'syn', 'ant', 'ctx']) : p.k, fld = { def: 1, syn: 2, ant: 3, ctx: 1 }[k] || 1;
     function pick(a, b, fresh, newer) { return VL.filter(function (e) { return e[5] >= a && e[5] <= b && e[fld] && !(fresh && UW[e[0]]) && !(newer && RW.indexOf(e[0]) >= 0); }); }
     var c = pick(lo, hi, 1, 1);
+    if (!c.length && gn >= 3) c = pick(lo - 1, hi + 1, 1, 1);
+    if (!c.length) { var cc = pick(lo, hi, 1, 0); if (cc.length) { var oldest = 1e9, ix; cc.forEach(function (x) { ix = RW.indexOf(x[0]); if (ix < oldest) oldest = ix; }); c = cc.filter(function (x) { return RW.indexOf(x[0]) <= oldest + Math.max(5, Math.floor(cc.length / 4)); }); } }
     if (!c.length) c = pick(lo, hi, 1, 0);
     if (!c.length) c = pick(Math.max(0, lo - 2), hi + 2, 1, 0);
     if (!c.length) { UW = {}; c = pick(lo, hi, 1, 0); }
