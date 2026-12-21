@@ -310,23 +310,27 @@
   var SUF = [['ful','full of','hopeful',0],['less','without','careless',0],['er','one who','teacher',0],['ly','in a way that is','quickly',1],['able','able to be','readable',1],['ness','state of being','kindness',1],['ment','act or result of','movement',2],['ous','full of','joyous',2],['tion','act or process of','creation',2],['ist','person who','artist',2],['ology','study of','biology',3],['ify','to make','simplify',3],['ism','belief or practice of','realism',3]];
   var ROOT = [['bio','life','biology',2],['geo','earth','geography',2],['tele','far','telephone',2],['graph','write','autograph',2],['port','carry','transport',2],['aqua','water','aquarium',2],['dict','say','predict',3],['spec','see','inspect',3],['scrib','write','describe',3],['therm','heat','thermometer',3]];
   var RG = {};
+  var FRAMES = [function (n) { return n + ' is reading a book. '; }, function (n) { return n + ' is doing homework at the kitchen table. '; }, function (n) { return 'In class, ' + n + ' sees a new word. '; }, function (n) { return n + ' plays a word game with a friend. '; }, function (n) { return 'On a road trip, ' + n + ' reads a sign. '; }, function (n) { return n + ' is writing a story for the school paper. '; }, function (n) { return 'At the library, ' + n + ' asks: '; }, function (n) { return n + ' is studying for a quiz. '; }, function (n) { return 'During reading time, ' + n + ' wonders: '; }, function (n) { return n + '\'s teacher writes this on the board. '; }, function (n) { return n + ' hears this word on a podcast. '; }, function (n) { return 'Helping a younger cousin, ' + n + ' thinks about this. '; }, function (n) { return ''; }];
+  function frame() { return P(FRAMES)(P(NAMES)); }
   RG.vocab = function (p, t) {
     var pool = V.filter(function (e) { return e[5] <= t && e[5] >= t - 1; }), k = p.k === 'mix' ? P(['def', 'syn', 'ant', 'ctx']) : p.k, e = P(pool), others = pool.filter(function (x) { return x !== e; });
     var col = function (i) { return others.map(function (x) { return x[i]; }); };
-    if (k === 'def') return mc('What does the word "' + e[0] + '" mean?', e[1], col(1));
-    if (k === 'syn') return mc('Which word means almost the same as "' + e[0] + '"?', e[2], col(2).concat([e[3]]));
-    if (k === 'ant') return mc('Which word means the opposite of "' + e[0] + '"?', e[3], col(3).concat([e[2]]));
-    return mc('Using clues from the sentence, what does "' + e[0] + '" mean?', e[1], col(1), e[4]);
+    var w = '"' + e[0] + '"', fr = frame();
+    if (k === 'def') return mc(fr + P(['What does the word ' + w + ' mean?', 'Which meaning fits the word ' + w + ' best?', 'Choose the best definition of ' + w + '.', w + ' means...', 'What is the meaning of ' + w + '?', 'Which choice tells what ' + w + ' means?']), e[1], col(1));
+    if (k === 'syn') return mc(fr + P(['Which word means almost the same as ' + w + '?', 'Choose the synonym for ' + w + '.', 'Which word could replace ' + w + ' without changing the meaning?', w + ' is closest in meaning to which word?', 'Which word is a synonym of ' + w + '?']), e[2], col(2).concat([e[3]]));
+    if (k === 'ant') return mc(fr + P(['Which word means the opposite of ' + w + '?', 'Choose the antonym for ' + w + '.', 'Which word is an antonym of ' + w + '?', w + ' is the opposite of which word?', 'Which word has the opposite meaning of ' + w + '?']), e[3], col(3).concat([e[2]]));
+    return mc(fr + P(['Using clues from the sentence, what does ' + w + ' mean?', 'Read the sentence. What does ' + w + ' mean here?', 'Which meaning of ' + w + ' do the context clues show?', 'From the sentence, what can you tell ' + w + ' means?']), e[1], col(1), e[4]);
   };
   RG.parts = function (p, t) {
     var L = p.k === 'pre' ? PRE : p.k === 'suf' ? SUF : ROOT, c = L.filter(function (e) { return e[3] <= t && e[3] >= t - 1; });
     if (!c.length) c = L.filter(function (e) { return e[3] <= t; });
     var e = P(c), mark = p.k === 'pre' ? 'prefix "' + e[0] + '-"' : p.k === 'suf' ? 'suffix "-' + e[0] + '"' : 'word root "' + e[0] + '"';
-    return mc('In the word "' + e[2] + '", what does the ' + mark + ' mean?', e[1], L.map(function (x) { return x[1]; }));
+    var wd = '"' + e[2] + '"';
+    return mc(frame() + P(['In the word ' + wd + ', what does the ' + mark + ' mean?', 'What does the ' + mark + ' mean in ' + wd + '?', 'The word ' + wd + ' has the ' + mark + '. What does that part mean?', 'Look at ' + wd + '. What does its ' + mark + ' tell you?']), e[1], L.map(function (x) { return x[1]; }));
   };
   var TW = ['The Great Soccer Game', 'A Trip to the Moon', 'The Magic Paintbrush', 'Lost in the Snow', 'The Dragon\'s Birthday', 'A Day at the Zoo', 'How Volcanoes Erupt', 'Building a Bridge'];
   var FILL = ['The day was calm and bright.', 'A light breeze moved through the trees.', 'Nobody could have guessed how the day would turn out.'];
-  var AN = [['Owls', 'forests and barns', 'mice and insects', 'hunt at night', 'Their soft feathers let them fly without making a sound.'], ['Penguins', 'cold places near the sea', 'fish and squid', 'swim instead of fly', 'Their strong flippers push them quickly through the water.'], ['Bees', 'gardens and meadows', 'nectar from flowers', 'live together in hives', 'Each bee has a job, such as collecting food or caring for babies.'], ['Camels', 'hot deserts', 'plants and grasses', 'go many days without water', 'Their humps store fat that gives them energy.'], ['Dolphins', 'warm ocean waters', 'fish', 'talk with clicks and whistles', 'They often travel in groups called pods.']];
+  var AN = [['Owls', 'forests and barns', 'mice and insects', 'hunt at night', 'Their soft feathers let them fly without making a sound.'], ['Penguins', 'cold places near the sea', 'fish and squid', 'swim instead of fly', 'Their strong flippers push them quickly through the water.'], ['Bees', 'gardens and meadows', 'nectar from flowers', 'live together in hives', 'Each bee has a job, such as collecting food or caring for babies.'], ['Camels', 'hot deserts', 'plants and grasses', 'go many days without water', 'Their humps store fat that gives them energy.'], ['Dolphins', 'warm ocean waters', 'fish', 'talk with clicks and whistles', 'They often travel in groups called pods.'], ['Elephants', 'grasslands and forests', 'grass, leaves and fruit', 'use their trunks like a hand', 'Their big ears help them stay cool in the heat.'], ['Frogs', 'ponds and wet places', 'flies and other small insects', 'begin life as tadpoles', 'Their strong back legs help them leap far.'], ['Bats', 'caves and trees', 'insects and fruit', 'sleep upside down', 'They find food in the dark by using sound echoes.'], ['Wolves', 'forests and snowy lands', 'deer and other animals', 'live and hunt in packs', 'Pack members work together to take care of the young.'], ['Sea turtles', 'warm oceans', 'jellyfish and sea grass', 'return to beaches to lay eggs', 'Their flippers help them glide through the water.'], ['Giraffes', 'African grasslands', 'leaves from tall trees', 'stand to sleep', 'Their long necks help them reach food other animals cannot.']];
   var STORIES = [
     function () { var nm = two(), n = nm[0], f = nm[1], vg = ['carrots', 'sunflowers', 'tomatoes', 'beans', 'pumpkins'], v = P(vg);
       return { fic: 1, text: n + ' wanted to grow ' + v + '. ' + n + ' dug small holes in the soil and planted the seeds. Every morning, ' + n + ' watered the garden. After two weeks, tiny green sprouts poked through the dirt. ' + f + ' came by to see them. ' + n + ' smiled proudly.',
@@ -393,7 +397,7 @@
     ['Genetics and evolution', 2, 3, [[2,'Which molecule carries genetic information?','DNA',['glucose','chlorophyll','oxygen']],[2,'Traits pass from parents to offspring through...','genes',['food','air','water']],[2,'An adaptation is...','a trait that helps an organism survive',['a type of food','a kind of habitat','a disease']],[3,'Who proposed the theory of natural selection?','Charles Darwin',['Isaac Newton','Louis Pasteur','Albert Einstein']],[3,'An organism with two different alleles for a trait is...','heterozygous',['homozygous','mutated','extinct']],[3,'In a Punnett square of Bb \u00D7 Bb, what is the chance of bb?','25%',['50%','75%','0%']]]],
     ['Physics', 3, 3, [[3,'Work is calculated as...','force \u00D7 distance',['mass \u00D7 speed','energy \u00F7 time','force \u00F7 distance']],[3,'Power is the rate of...','doing work',['storing energy','creating mass','changing color']],[3,'Near Earth, free-falling objects accelerate at about...','9.8 m/s\u00B2',['1 m/s\u00B2','98 m/s\u00B2','3 m/s\u00B2']],[3,'Momentum is calculated as...','mass \u00D7 velocity',['mass \u00D7 acceleration','force \u00D7 time\u00B2','mass \u00F7 velocity']],[3,'Which wave needs a medium to travel?','sound',['light','radio waves','X-rays']],[3,'What is the unit of frequency?','hertz',['decibel','joule','pascal']]]]
   ];
-  var LEADS = [function () { return ''; }, function () { return ''; }, function () { return 'Think like a scientist. '; }, function () { return P(NAMES) + ' wonders: '; }, function () { return 'In science class, ' + P(NAMES) + ' asks: '; }, function () { return 'At the science fair, ' + P(NAMES) + ' asks: '; }];
+  var LEADS = [function () { return ''; }, function () { return P(NAMES) + ' is curious. '; }, function () { return 'In the classroom, ' + P(NAMES) + ' reads: '; }, function () { return 'Quick question for ' + P(NAMES) + ': '; }, function () { return P(NAMES) + ' is doing a science project. '; }, function () { return 'A science quiz asks ' + P(NAMES) + ': '; }, function () { return 'On a nature walk, ' + P(NAMES) + ' wonders: '; }, function () { return 'Lab partners ' + P(NAMES) + ' and ' + P(NAMES) + ' ask: '; }, function () { return 'Think like a scientist. '; }, function () { return P(NAMES) + ' wonders: '; }, function () { return 'In science class, ' + P(NAMES) + ' asks: '; }, function () { return 'At the science fair, ' + P(NAMES) + ' asks: '; }];
   RG.sci = function (p, t) {
     var facts = [];
     SC.forEach(function (c, i) { if ((p.i < 0 || p.i === i) && c[1] <= t && t <= c[2]) facts = facts.concat(c[3]); });
@@ -470,7 +474,18 @@
   }
   if (total > 100) total = 100;
   var topic = TL(subj, g)[ti], idx = 0, right = 0, cur = null, answered = false;
-  function nextQ() { var r; try { r = subj !== 'math' ? RG[topic[1]](topic[2], tierOf(g)) : K[topic[1]](topic[2]); } catch (e) { r = subj === 'reading' ? RG.vocab({ k: 'def' }, 0) : subj === 'science' ? RG.sci({ i: -1 }, 0) : K.add({ lo: 1, hi: 10 }); } return r; }
+  var seenKey = 'mmc.seen.' + subj + '.' + g + '.' + ti, session = {}, sessionN = 0, recent = [];
+  try { recent = JSON.parse(localStorage.getItem(seenKey) || '[]'); if (!Array.isArray(recent)) recent = []; } catch (e) { recent = []; }
+  function qKey(r) { var s = String(r.q || '') + '|' + String(r.passage || '') + '|' + (r.opts ? r.opts.slice().sort().join('~') : '') + '|' + String(r.show != null ? r.show : (r.a != null ? r.a : '')); s = s.toLowerCase().replace(/\s+/g, ' ').trim(); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + s.length; }
+  function genQ() { var r; try { r = subj !== 'math' ? RG[topic[1]](topic[2], tierOf(g)) : K[topic[1]](topic[2]); } catch (e) { r = subj === 'reading' ? RG.vocab({ k: 'def' }, 0) : subj === 'science' ? RG.sci({ i: -1 }, 0) : K.add({ lo: 1, hi: 10 }); } return r; }
+  function nextQ() {
+    var r, k, i, ok = false;
+    for (i = 0; i < 300; i++) { r = genQ(); k = qKey(r); if (!session[k] && recent.indexOf(k) < 0) { ok = true; break; } }
+    if (!ok) { for (i = 0; i < 300; i++) { r = genQ(); k = qKey(r); if (!session[k]) { ok = true; break; } } if (ok) recent = []; }
+    session[k] = 1; sessionN++; recent.push(k); if (recent.length > 400) recent = recent.slice(-400);
+    try { localStorage.setItem(seenKey, JSON.stringify(recent)); } catch (e) {}
+    return r;
+  }
   function renderMC() {
     var h = '<div class="card"><div class="meta"><span>' + SN(subj) + ' \u00B7 ' + GN(g) + ' \u00B7 ' + esc(topic[0]) + '</span><span>Question ' + (idx + 1) + ' of ' + total + '</span></div><div class="bar"><i style="width:' + Math.round(idx / total * 100) + '%"></i></div>';
     if (cur.passage) h += '<div class="passage">' + esc(cur.passage) + '</div>';
