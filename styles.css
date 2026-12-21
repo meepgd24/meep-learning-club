@@ -70,6 +70,7 @@ a{color:var(--accent-ink)}
 .mmc .btn:hover{background:var(--pop-ink);transform:translateY(-2px)}
 .mmc .btn.soft{background:var(--pop-soft);color:var(--pop-ink);box-shadow:0 4px 0 var(--pop-line)}
 .mmc .btn.soft:hover{background:var(--pop-line);color:#0f2a5c}
+.mmc .minus-key{min-width:56px;min-height:56px;font-size:2rem;line-height:1;padding:0 18px;font-weight:800}
 .mmc .card{background:#fff;border:3px solid var(--pop-line);border-radius:28px;padding:36px;box-shadow:0 10px 0 var(--pop-soft),0 14px 34px rgba(15,42,92,.12)}
 .mmc .meta{display:flex;justify-content:space-between;color:var(--pop-ink);font-weight:800;margin-bottom:10px;gap:12px;flex-wrap:wrap}
 .mmc .bar{height:14px;background:var(--pop-soft);border-radius:999px;overflow:hidden;margin-bottom:28px}

@@ -570,20 +570,25 @@
     app.innerHTML = h + '</div><div id="fb" aria-live="polite"></div><form class="row" id="f"></form></div>';
   }
   function parse(s) {
-    s = String(s).replace(/[$,\s]/g, '').replace(/\u2212/g, '-').replace(/[a-zA-Z\u00B0%]+$/, '');
+    s = String(s).replace(/[$,\s]/g, '').replace(/[\u2212\u2013\u2012\u2014]/g, '-').replace(/[a-zA-Z\u00B0%]+$/, '');
     var m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); if (m) return Number(m[1]) / Number(m[2]);
     return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
   }
   function render() {
     cur = nextQ(); answered = false;
     if (cur.opts) { renderMC(); return; }
-    app.innerHTML = '<div class="card"><div class="meta"><span>' + GN(g) + ' \u00B7 ' + esc(topic[0]) + '</span><span>Question ' + (idx + 1) + ' of ' + total + '</span></div><div class="bar"><i style="width:' + Math.round(idx / total * 100) + '%"></i></div><p class="question">' + esc(cur.q) + '</p><form class="row" id="f"><input type="text" id="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><button class="btn" type="submit" id="go">Check answer</button></form><div id="fb" aria-live="polite"></div></div>';
+    app.innerHTML = '<div class="card"><div class="meta"><span>' + GN(g) + ' \u00B7 ' + esc(topic[0]) + '</span><span>Question ' + (idx + 1) + ' of ' + total + '</span></div><div class="bar"><i style="width:' + Math.round(idx / total * 100) + '%"></i></div><p class="question">' + esc(cur.q) + '</p><form class="row" id="f"><button type="button" class="btn soft minus-key" id="neg" aria-label="Negative sign (minus)" title="Minus / negative">\u2212</button><input type="text" id="ans" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><button class="btn" type="submit" id="go">Check answer</button></form><div id="fb" aria-live="polite"></div></div>';
     document.getElementById('ans').focus();
   }
   function finish() {
     var pct = Math.round(right / total * 100), msg = pct >= 80 ? 'Wonderful work!' : pct >= 50 ? 'Nice effort, you are building real skill.' : 'Every try makes you stronger. Practice again anytime!';
     app.innerHTML = '<div class="card"><h1>All done!</h1><p class="lead">' + msg + '</p><div class="score">' + right + ' / ' + total + '</div><p>You got ' + right + ' of ' + total + ' questions right in ' + esc(topic[0]) + '.</p><div class="actions"><a class="btn" href="practice.html?s=' + subj + '&g=' + encodeURIComponent(g) + '&t=' + ti + '&n=' + total + '">Practice again</a><a class="btn soft" href="grades.html">Choose another topic</a></div></div>';
   }
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('#neg') : null; if (!t) return;
+    var inp = document.getElementById('ans'); if (!inp || inp.disabled) return;
+    var v = inp.value; inp.value = /^[-\u2212\u2013]/.test(v) ? v.slice(1) : '-' + v; inp.focus();
+  });
   app.addEventListener('submit', function (e) {
     e.preventDefault();
     var fb = document.getElementById('fb'), inp = document.getElementById('ans');

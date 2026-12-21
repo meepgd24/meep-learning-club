@@ -1,0 +1,21 @@
+(function(){var X=window.MMC_VB_EXTRA=window.MMC_VB_EXTRA||{};X[7]=(X[7]||[]).concat([
+'a cumbersome|large and hard to handle|unwieldy|handy|The cumbersome sofa would not fit through the door.',
+'a gaudy|too bright and showy in a tasteless way|garish|tasteful|The gaudy jacket had neon stripes and giant gold buttons.',
+'a sinister|suggesting evil or harm|menacing|benevolent|A sinister shadow crept across the wall of the haunted house.',
+'a turbulent|rough, stormy and unsettled|violent|calm|The turbulent waves tossed the small boat in every direction.',
+'a vigorous|strong and full of energy|robust|feeble|A vigorous jog each morning keeps her healthy.',
+'a sedentary|involving a lot of sitting|inactive|active|A desk job is a sedentary way to earn a living.',
+'v avert|to prevent something bad from happening|prevent|cause|Quick thinking helped the driver avert a crash.',
+'v berate|to scold angrily|reprimand|praise|The coach did berate the team for giving up.',
+'v bestow|to give as an honor or gift|grant|withhold|The mayor will bestow a medal on the brave rescuer.',
+'v comprise|to be made up of|include|-|The team will comprise ten players and two coaches.',
+'v deter|to discourage someone from acting|discourage|encourage|A tall fence will deter burglars.',
+'v disperse|to scatter in different directions|scatter|gather|The crowd began to disperse after the show ended.',
+'v renounce|to formally give up|abandon|claim|The prince chose to renounce his claim to the throne.',
+'v reinforce|to make stronger|bolster|weaken|Workers will reinforce the wall with steel beams.',
+'n adversary|an opponent in a contest or conflict|enemy|ally|The chess champion faced a skilled adversary.',
+'n boundary|a line that marks a limit|border|-|A stone wall marks the boundary of our property.',
+'n monotony|dull sameness|tedium|variety|The monotony of the long drive made everyone sleepy.',
+'n pinnacle|the highest point|summit|bottom|Reaching the pinnacle of the mountain took five hours.',
+'n turmoil|a state of great confusion|chaos|calm|The country was in turmoil after the sudden election result.'
+]);})();
