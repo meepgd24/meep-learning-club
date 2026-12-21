@@ -344,6 +344,8 @@
 3: ['a adventurous|willing to try new things|daring|cautious|The adventurous girl tried rock climbing.','a ashamed|feeling bad about something you did|embarrassed|proud|He felt ashamed after he told a lie.','a awful|very bad|dreadful|wonderful|The awful smell made us hold our noses.','a blunt|not sharp|dull|sharp|The blunt knife could not cut the bread.','a cozy|warm and comfortable|snug|uncomfortable|We read in a cozy corner.','a crisp|firm and fresh|crunchy|soggy|The crisp apple crunched when I bit it.','a defiant|refusing to obey|rebellious|obedient|The defiant child folded her arms and said no.','a dim|not bright|faint|bright|The dim light made it hard to read.','a faithful|loyal and true|devoted|unfaithful|A faithful friend always helps.','a foolish|not wise|silly|wise|It was foolish to swim in the storm.','a fragrant|having a sweet smell|aromatic|smelly|The fragrant roses filled the garden with scent.','a genuine|real and true|authentic|fake|She gave a genuine smile.','a glum|sad and quiet|gloomy|cheerful|He was glum after losing the game.','a harsh|rough and unkind|severe|gentle|The harsh wind stung our faces.','a immense|extremely large|vast|tiny|The immense ocean stretched past the horizon.','a occasional|happening once in a while|infrequent|frequent|We take an occasional trip to the lake.','a plump|round and full|chubby|skinny|The plump pumpkin sat on the porch.','a spotless|perfectly clean|immaculate|filthy|The spotless kitchen sparkled.','a stubborn|refusing to change your mind|obstinate|flexible|The stubborn donkey would not move.','a swift|moving very fast|rapid|sluggish|The swift cheetah caught its prey.','a weary|very tired|exhausted|energetic|The weary travelers rested.','v attempt|to try|try|succeed|I will attempt to jump the creek.','v declare|to announce|proclaim|deny|The judge will declare the winner.','v demand|to ask for strongly|insist|request|The crowd will demand an encore.','v examine|to look at closely|inspect|ignore|Doctors examine the patient carefully.','v hesitate|to wait before acting|pause|proceed|She did hesitate before opening the door.','v invent|to create something new|devise|-|He will invent a better mousetrap.','v pause|to stop for a short time|halt|continue|Pause the video for a moment.','v recall|to remember|remember|forget|Can you recall your first day of school?','v select|to choose carefully|pick|reject|Select your favorite color.','v tremble|to shake|shudder|-|My hands tremble when I am cold.','n captain|the leader of a ship or team|-|-|The captain steered the ship into port.','n mystery|something hard to explain|puzzle|-|The missing cookies were a mystery.','n treasure|valuable things stored away|riches|-|The pirates buried their treasure on the island.']
   };
   Object.keys(VB2).forEach(function (lv) { VB[lv] = (VB[lv] || []).concat(VB2[lv]); });
+  var VBX = window.MMC_VB_EXTRA || {};
+  Object.keys(VBX).forEach(function (lv) { VB[lv] = (VB[lv] || []).concat(VBX[lv]); });
   window.mmcVocabCheck = function (maxQ) {
     var bad = [], sS = UW, sR = RW, sG = CG, grades = ['K', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], kinds = ['def', 'syn', 'ant', 'ctx', 'mix'], counts = {}, runs = 0;
     grades.forEach(function (g) {
@@ -361,13 +363,13 @@
   Object.keys(VB).forEach(function (lv) {
     VB[lv].forEach(function (s) {
       var p = s.split('|'); if (p.length < 5) return;
-      var w = p[0].slice(2).trim(), pos = p[0].charAt(0); if (VSEEN[w]) return;
+      var w = p[0].slice(2).trim(), pos = p[0].charAt(0); if (VSEEN[w.toLowerCase()]) return;
       var clean = function (x) { x = (x || '').trim(); return (x === '-' || x.indexOf('?') >= 0) ? '' : x; };
       if (!clean(p[1]) || !clean(p[4])) return;
-      VSEEN[w] = 1; VL.push([w, clean(p[1]), clean(p[2]), clean(p[3]), clean(p[4]), Number(lv), pos]);
+      VSEEN[w.toLowerCase()] = 1; VL.push([w, clean(p[1]), clean(p[2]), clean(p[3]), clean(p[4]), Number(lv), pos]);
     });
   });
-  V.forEach(function (e) { if (VSEEN[e[0]]) return; VSEEN[e[0]] = 1; VL.push([e[0], e[1], e[2], e[3], e[4], OLDLV[e[5]], OLDPOS[e[0]] || 'a']); });
+  V.forEach(function (e) { if (VSEEN[e[0].toLowerCase()]) return; VSEEN[e[0].toLowerCase()] = 1; VL.push([e[0], e[1], e[2], e[3], e[4], OLDLV[e[5]], OLDPOS[e[0]] || 'a']); });
   var CG = 'K', UW = {}, RW = [];
   function gnum(g) { return g === 'K' ? 0 : Number(g); }
   RG.vocab = function (p, t) {
